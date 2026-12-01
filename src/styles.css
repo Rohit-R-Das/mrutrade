@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: var(--mr-bg);
+  --color-surface: var(--mr-surface);
+  --color-surface-2: var(--mr-surface-2);
+  --color-fg: var(--mr-fg);
+  --color-muted: var(--mr-muted);
+  --color-border: var(--mr-border);
+  --color-brass: var(--mr-brass);
+  --color-brass-ink: var(--mr-brass-ink);
+  --color-up: var(--mr-up);
+  --color-down: var(--mr-down);
+  --color-up-soft: var(--mr-up-soft);
+  --color-down-soft: var(--mr-down-soft);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.45rem;
+}
+
+:root,
+[data-theme="dark"] {
+  --mr-bg: #0e1512;
+  --mr-surface: #151c19;
+  --mr-surface-2: #1c2622;
+  --mr-fg: #e7ede8;
+  --mr-muted: #8ea097;
+  --mr-border: #2a3832;
+  --mr-brass: #c6a15b;
+  --mr-brass-ink: #1a1408;
+  --mr-up: #3dbe86;
+  --mr-down: #e26962;
+  --mr-up-soft: #143328;
+  --mr-down-soft: #3a1e1c;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --mr-bg: #f3f0e8;
+  --mr-surface: #fffcf6;
+  --mr-surface-2: #efeae0;
+  --mr-fg: #17211c;
+  --mr-muted: #5c6b64;
+  --mr-border: #ddd4c4;
+  --mr-brass: #8d6a2e;
+  --mr-brass-ink: #fff8ea;
+  --mr-up: #0d7a45;
+  --mr-down: #b1332c;
+  --mr-up-soft: #e4f5ec;
+  --mr-down-soft: #fdeceb;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--mr-bg);
+    color: var(--mr-fg);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--mr-brass) 35%, transparent);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise {
+  animation: rise 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+}
